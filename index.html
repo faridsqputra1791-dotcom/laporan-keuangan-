@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keuangan Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .animate-slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen">
+    <!-- Navigation -->
+    <nav class="glass-effect p-4 mb-8">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">₹</span>
+                </div>
+                <h1 class="text-white text-xl font-bold">FinanceTracker Pro</h1>
+            </div>
+            <div class="text-white text-sm" id="currentDate"></div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4">
+        <!-- Dashboard Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-effect rounded-2xl p-6 text-white">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+                        <span class="text-xl">💰</span>
+                    </div>
+                    <span class="text-green-400 text-sm font-medium">+12.5%</span>
+                </div>
+                <h3 class="text-sm text-gray-300 mb-1">Total Pemasukan</h3>
+                <p class="text-2xl font-bold" id="totalIncome">Rp 0</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 text-white">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center">
+                        <span class="text-xl">💸</span>
+                    </div>
+                    <span class="text-red-400 text-sm font-medium">-8.2%</span>
+                </div>
+                <h3 class="text-sm text-gray-300 mb-1">Total Pengeluaran</h3>
+                <p class="text-2xl font-bold" id="totalExpense">Rp 0</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 text-white">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
+                        <span class="text-xl">💳</span>
+                    </div>
+                    <span class="text-blue-400 text-sm font-medium" id="balanceChange">0%</span>
+                </div>
+                <h3 class="text-sm text-gray-300 mb-1">Saldo Tersisa</h3>
+                <p class="text-2xl font-bold" id="currentBalance">Rp 0</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 text-white">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center">
+                        <span class="text-xl">📊</span>
+                    </div>
+                    <span class="text-yellow-400 text-sm font-medium" id="transactionCount">0</span>
+                </div>
+                <h3 class="text-sm text-gray-300 mb-1">Total Transaksi</h3>
+                <p class="text-2xl font-bold" id="transactionTotal">0</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Form Input -->
+            <div class="lg:col-span-1">
+                <div class="glass-effect rounded-2xl p-6 mb-6">
+                    <h2 class="text-white text-lg font-semibold mb-6 flex items-center">
+                        <span class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center mr-3">+</span>
+                        Transaksi Baru
+                    </h2>
+                    
+                    <form id="transactionForm" class="space-y-4">
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Tanggal</label>
+                            <input type="date" id="transactionDate" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Kategori</label>
+                            <select id="category" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="">Pilih Kategori</option>
+                                <option value="Gaji">💼 Gaji</option>
+                                <option value="Bonus">🎁 Bonus</option>
+                                <option value="Investasi">📈 Investasi</option>
+                                <option value="Makanan">🍽️ Makanan</option>
+                                <option value="Transport">🚗 Transport</option>
+                                <option value="Belanja">🛒 Belanja</option>
+                                <option value="Tagihan">📄 Tagihan</option>
+                                <option value="Lainnya">📝 Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-300 text-sm font-medium mb-2">Keterangan</label>
+                            <input type="text" id="description" placeholder="Deskripsi transaksi..." class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-300 text-sm font-medium mb-2">Pemasukan</label>
+                                <input type="number" id="incomeAmount" placeholder="0" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-sm font-medium mb-2">Pengeluaran</label>
+                                <input type="number" id="expenseAmount" placeholder="0" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-3 px-6 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg">
+                            Simpan Transaksi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="glass-effect rounded-2xl p-6">
+                    <h3 class="text-white text-lg font-semibold mb-4">Statistik Cepat</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 text-sm">Transaksi Hari Ini</span>
+                            <span class="text-white font-medium" id="todayTransactions">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 text-sm">Rata-rata Harian</span>
+                            <span class="text-white font-medium" id="dailyAverage">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 text-sm">Kategori Terbanyak</span>
+                            <span class="text-white font-medium" id="topCategory">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction Table -->
+            <div class="lg:col-span-2">
+                <div class="glass-effect rounded-2xl overflow-hidden">
+                    <div class="p-6 border-b border-white/10">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-white text-lg font-semibold flex items-center">
+                                <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-3">📋</span>
+                                Riwayat Transaksi
+                            </h2>
+                            <div class="flex space-x-2">
+                                <button onclick="exportData()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-200">
+                                    📥 Export
+                                </button>
+                                <button onclick="clearAllData()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition duration-200">
+                                    🗑️ Hapus Semua
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto max-h-96">
+                        <table class="w-full">
+                            <thead class="bg-white/5 sticky top-0">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">No</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Tanggal</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Kategori</th>
+                                    <th class="px-6 py-4 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Keterangan</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">Masuk</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">Keluar</th>
+                                    <th class="px-6 py-4 text-right text-xs font-medium text-gray-300 uppercase tracking-wider">Saldo</th>
+                                    <th class="px-6 py-4 text-center text-xs font-medium text-gray-300 uppercase tracking-wider">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTableBody" class="divide-y divide-white/10">
+                                <!-- Data akan ditambahkan di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="emptyState" class="text-center py-12">
+                        <div class="text-6xl mb-4">📊</div>
+                        <p class="text-gray-300 text-lg mb-2">Belum ada transaksi</p>
+                        <p class="text-gray-400">Mulai dengan menambahkan transaksi pertama Anda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let transactions = [];
+        let transactionId = 1;
+
+        // Set tanggal hari ini
+        document.getElementById('transactionDate').valueAsDate = new Date();
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('id-ID', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function updateDashboard() {
+            const totalIncome = transactions.reduce((sum, t) => sum + (t.income || 0), 0);
+            const totalExpense = transactions.reduce((sum, t) => sum + (t.expense || 0), 0);
+            const balance = totalIncome - totalExpense;
+
+            document.getElementById('totalIncome').textContent = formatRupiah(totalIncome);
+            document.getElementById('totalExpense').textContent = formatRupiah(totalExpense);
+            document.getElementById('currentBalance').textContent = formatRupiah(balance);
+            document.getElementById('transactionTotal').textContent = transactions.length;
+            document.getElementById('transactionCount').textContent = `${transactions.length} item`;
+
+            // Update balance change indicator
+            const balanceChangeEl = document.getElementById('balanceChange');
+            if (balance > 0) {
+                balanceChangeEl.textContent = '+' + ((balance / (totalIncome || 1)) * 100).toFixed(1) + '%';
+                balanceChangeEl.className = 'text-green-400 text-sm font-medium';
+            } else if (balance < 0) {
+                balanceChangeEl.textContent = '-' + ((Math.abs(balance) / (totalExpense || 1)) * 100).toFixed(1) + '%';
+                balanceChangeEl.className = 'text-red-400 text-sm font-medium';
+            } else {
+                balanceChangeEl.textContent = '0%';
+                balanceChangeEl.className = 'text-gray-400 text-sm font-medium';
+            }
+
+            updateQuickStats();
+        }
+
+        function updateQuickStats() {
+            const today = new Date().toDateString();
+            const todayTransactions = transactions.filter(t => new Date(t.date).toDateString() === today);
+            document.getElementById('todayTransactions').textContent = todayTransactions.length;
+
+            const totalDays = Math.max(1, Math.ceil((Date.now() - Math.min(...transactions.map(t => new Date(t.date)))) / (1000 * 60 * 60 * 24)));
+            const dailyAvg = transactions.length > 0 ? (transactions.reduce((sum, t) => sum + (t.income || 0) - (t.expense || 0), 0)) / totalDays : 0;
+            document.getElementById('dailyAverage').textContent = formatRupiah(dailyAvg);
+
+            const categories = {};
+            transactions.forEach(t => {
+                categories[t.category] = (categories[t.category] || 0) + 1;
+            });
+            const topCategory = Object.keys(categories).reduce((a, b) => categories[a] > categories[b] ? a : b, '-');
+            document.getElementById('topCategory').textContent = topCategory;
+        }
+
+        function renderTable() {
+            const tableBody = document.getElementById('transactionTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            if (transactions.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            let runningBalance = 0;
+
+            tableBody.innerHTML = transactions.map((transaction, index) => {
+                runningBalance += (transaction.income || 0) - (transaction.expense || 0);
+                
+                return `
+                    <tr class="hover:bg-white/5 transition-colors animate-slide-up">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-white">${transaction.id}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">${new Date(transaction.date).toLocaleDateString('id-ID')}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                ${transaction.category}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-300 max-w-xs truncate">${transaction.description}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right ${transaction.income ? 'text-green-400 font-semibold' : 'text-gray-500'}">
+                            ${transaction.income ? formatRupiah(transaction.income) : '-'}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right ${transaction.expense ? 'text-red-400 font-semibold' : 'text-gray-500'}">
+                            ${transaction.expense ? formatRupiah(transaction.expense) : '-'}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-right font-bold ${runningBalance >= 0 ? 'text-blue-400' : 'text-red-400'}">
+                            ${formatRupiah(runningBalance)}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-center">
+                            <button onclick="deleteTransaction(${index})" class="text-red-400 hover:text-red-300 bg-red-500/20 hover:bg-red-500/30 px-3 py-1 rounded-lg text-sm font-medium transition-all duration-200">
+                                Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function deleteTransaction(index) {
+            if (confirm('Yakin ingin menghapus transaksi ini?')) {
+                transactions.splice(index, 1);
+                renderTable();
+                updateDashboard();
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Yakin ingin menghapus SEMUA data transaksi? Tindakan ini tidak dapat dibatalkan!')) {
+                transactions = [];
+                transactionId = 1;
+                renderTable();
+                updateDashboard();
+            }
+        }
+
+        function exportData() {
+            if (transactions.length === 0) {
+                alert('Tidak ada data untuk diekspor!');
+                return;
+            }
+
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "No,Tanggal,Kategori,Keterangan,Pemasukan,Pengeluaran,Saldo\n"
+                + transactions.map((t, i) => {
+                    const runningBalance = transactions.slice(0, i + 1).reduce((sum, tr) => sum + (tr.income || 0) - (tr.expense || 0), 0);
+                    return `${t.id},"${new Date(t.date).toLocaleDateString('id-ID')}","${t.category}","${t.description}","${t.income || 0}","${t.expense || 0}","${runningBalance}"`;
+                }).join("\n");
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `laporan_keuangan_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.getElementById('transactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const date = document.getElementById('transactionDate').value;
+            const category = document.getElementById('category').value;
+            const description = document.getElementById('description').value;
+            const income = parseFloat(document.getElementById('incomeAmount').value) || 0;
+            const expense = parseFloat(document.getElementById('expenseAmount').value) || 0;
+
+            if (!date || !category || !description) {
+                alert('Mohon lengkapi semua field yang diperlukan!');
+                return;
+            }
+
+            if (income === 0 && expense === 0) {
+                alert('Mohon isi salah satu: pemasukan atau pengeluaran!');
+                return;
+            }
+
+            if (income > 0 && expense > 0) {
+                alert('Tidak bisa mengisi pemasukan dan pengeluaran bersamaan!');
+                return;
+            }
+
+            const transaction = {
+                id: transactionId++,
+                date: date,
+                category: category,
+                description: description,
+                income: income > 0 ? income : null,
+                expense: expense > 0 ? expense : null
+            };
+
+            transactions.unshift(transaction); // Tambah di awal array
+            renderTable();
+            updateDashboard();
+
+            // Reset form
+            document.getElementById('category').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('incomeAmount').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('description').focus();
+        });
+
+        // Initialize
+        renderTable();
+        updateDashboard();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977b7e2c613f3fca',t:'MTc1NjYzMjQ1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
